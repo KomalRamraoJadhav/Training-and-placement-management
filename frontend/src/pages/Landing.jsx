@@ -29,7 +29,7 @@ const Landing = () => {
                   Get Started <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link to="/about" className="group border-2 border-white text-white hover:bg-white hover:text-purple-600 font-bold py-4 px-8 rounded-xl text-lg transition-all duration-300 flex items-center justify-center">
-                  <FiPlay className="mr-2" /> Watch Demo
+                  <FiPlay className="mr-2" /> About Us
                 </Link>
               </div>
             </div>
@@ -46,68 +46,32 @@ const Landing = () => {
           </div>
           <div className="relative overflow-hidden">
             <div className="flex animate-scroll space-x-16">
-              <div className="flex space-x-16 items-center min-w-max">
+              <div className="flex space-x-12 items-center min-w-max">
                 <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/google-1-1.svg" alt="Google" className="h-8 w-auto" />
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" className="h-10 w-auto hover:scale-110 transition-all" />
                 </div>
                 <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/microsoft-5.svg" alt="Microsoft" className="h-8 w-auto" />
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" className="h-8 w-auto hover:scale-110 transition-all" />
                 </div>
                 <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/amazon-dark.svg" alt="Amazon" className="h-8 w-auto" />
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" className="h-8 w-auto hover:scale-110 transition-all" />
                 </div>
                 <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/apple-14.svg" alt="Apple" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/netflix-3.svg" alt="Netflix" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/tcs-9.svg" alt="TCS" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/infosys-3.svg" alt="Infosys" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/wipro-2.svg" alt="Wipro" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/accenture.svg" alt="Accenture" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/ibm-2.svg" alt="IBM" className="h-8 w-auto" />
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" className="h-10 w-auto hover:scale-110 transition-all" />
                 </div>
               </div>
-              <div className="flex space-x-16 items-center min-w-max">
+              <div className="flex space-x-12 items-center min-w-max">
                 <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/google-1-1.svg" alt="Google" className="h-8 w-auto" />
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" className="h-10 w-auto hover:scale-110 transition-all" />
                 </div>
                 <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/microsoft-5.svg" alt="Microsoft" className="h-8 w-auto" />
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" className="h-8 w-auto hover:scale-110 transition-all" />
                 </div>
                 <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/amazon-dark.svg" alt="Amazon" className="h-8 w-auto" />
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" className="h-8 w-auto hover:scale-110 transition-all" />
                 </div>
                 <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/apple-14.svg" alt="Apple" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/netflix-3.svg" alt="Netflix" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/tcs-9.svg" alt="TCS" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/infosys-3.svg" alt="Infosys" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/wipro-2.svg" alt="Wipro" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/accenture.svg" alt="Accenture" className="h-8 w-auto" />
-                </div>
-                <div className="flex-shrink-0">
-                  <img src="https://cdn.worldvectorlogo.com/logos/ibm-2.svg" alt="IBM" className="h-8 w-auto" />
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" className="h-10 w-auto hover:scale-110 transition-all" />
                 </div>
               </div>
             </div>
@@ -129,11 +93,8 @@ const Landing = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-              <div className="relative mb-6">
-                <div className="bg-gradient-to-br from-purple-500 to-purple-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <FiUsers className="text-white text-2xl" />
-                </div>
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Student Management" className="w-full h-32 object-cover rounded-xl opacity-20 absolute top-0" />
+              <div className="mb-6">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Student Management" className="w-full h-32 object-cover rounded-xl" />
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900">Smart Student Profiles</h3>
               <p className="text-gray-600 leading-relaxed">
@@ -142,11 +103,8 @@ const Landing = () => {
             </div>
 
             <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-              <div className="relative mb-6">
-                <div className="bg-gradient-to-br from-emerald-500 to-emerald-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <FiBriefcase className="text-white text-2xl" />
-                </div>
-                <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Job Opportunities" className="w-full h-32 object-cover rounded-xl opacity-20 absolute top-0" />
+              <div className="mb-6">
+                <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Job Opportunities" className="w-full h-32 object-cover rounded-xl" />
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900">Premium Job Matching</h3>
               <p className="text-gray-600 leading-relaxed">
@@ -155,11 +113,8 @@ const Landing = () => {
             </div>
 
             <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-              <div className="relative mb-6">
-                <div className="bg-gradient-to-br from-amber-500 to-amber-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <FiTrendingUp className="text-white text-2xl" />
-                </div>
-                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Training Programs" className="w-full h-32 object-cover rounded-xl opacity-20 absolute top-0" />
+              <div className="mb-6">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Training Programs" className="w-full h-32 object-cover rounded-xl" />
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900">Industry Training</h3>
               <p className="text-gray-600 leading-relaxed">
@@ -168,11 +123,8 @@ const Landing = () => {
             </div>
 
             <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-              <div className="relative mb-6">
-                <div className="bg-gradient-to-br from-orange-500 to-orange-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <FiAward className="text-white text-2xl" />
-                </div>
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Success Tracking" className="w-full h-32 object-cover rounded-xl opacity-20 absolute top-0" />
+              <div className="mb-6">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Success Tracking" className="w-full h-32 object-cover rounded-xl" />
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900">Success Analytics</h3>
               <p className="text-gray-600 leading-relaxed">

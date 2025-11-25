@@ -60,12 +60,16 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-gray-800 mt-8 pt-8 text-center">
-          <p className="text-gray-400">
-            © 2024 PlacementHub. All rights reserved. | 
-            <Link to="/privacy" className="hover:text-purple-400 ml-1">Privacy Policy</Link> | 
-            <Link to="/terms" className="hover:text-purple-400 ml-1">Terms of Service</Link>
-          </p>
+        <div className="relative mt-8 pt-8">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-600 to-transparent opacity-30"></div>
+          <div className="absolute top-0 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-20"></div>
+          <div className="text-center">
+            <p className="text-gray-400">
+              © 2024 PlacementHub. All rights reserved. | 
+              <Link to="/privacy" className="hover:text-purple-400 ml-1 transition-colors">Privacy Policy</Link> | 
+              <Link to="/terms" className="hover:text-purple-400 ml-1 transition-colors">Terms of Service</Link>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

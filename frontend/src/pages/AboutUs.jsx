@@ -60,9 +60,7 @@ const AboutUs = () => {
             <Typography variant="h3" component="h2" className="font-bold text-gray-900 mb-4">
               Our Mission & Vision
             </Typography>
-            <Typography variant="h6" className="text-gray-600 max-w-3xl mx-auto">
-              Empowering the next generation of professionals through innovative technology and personalized career guidance
-            </Typography>
+
           </div>
           <Grid container spacing={6}>
             <Grid item xs={12} md={6}>
@@ -224,31 +222,30 @@ const AboutUs = () => {
 
 
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
-        <Container maxWidth="lg">
-          <div className="text-center">
-            <Typography variant="h4" component="h2" className="font-bold mb-4">
-              Ready to Get Started?
-            </Typography>
-            <Typography variant="h6" className="text-purple-100 mb-8">
-              Join our community and take the next step in your career journey
-            </Typography>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="/contact" 
-                className="bg-white text-purple-600 hover:bg-gray-100 font-bold py-3 px-8 rounded-lg transition-colors inline-block"
-              >
-                Contact Us
-              </a>
-              <a 
-                href="/signup" 
-                className="border-2 border-white text-white hover:bg-white hover:text-purple-600 font-bold py-3 px-8 rounded-lg transition-colors inline-block"
-              >
-                Sign Up Now
-              </a>
+      <section className="py-24 bg-gradient-to-br from-white to-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-3xl p-12 text-center text-white relative overflow-hidden">
+            <div className="absolute inset-0 bg-black opacity-10"></div>
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full opacity-20 transform translate-x-32 -translate-y-32"></div>
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full opacity-20 transform -translate-x-24 translate-y-24"></div>
+            <div className="relative">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">
+                Ready to Start Your <span className="text-yellow-300">Journey</span>?
+              </h2>
+              <p className="text-xl text-purple-100 mb-10 max-w-3xl mx-auto">
+                Join thousands of students who have successfully launched their careers with our AI-powered placement platform
+              </p>
+              <div className="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="/login" className="group bg-white text-purple-600 hover:bg-gray-100 font-bold py-4 px-10 rounded-xl text-lg transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center">
+                  Login Now
+                </a>
+                <a href="/signup" className="group border-2 border-white text-white hover:bg-white hover:text-purple-600 font-bold py-4 px-10 rounded-xl text-lg transition-all duration-300 flex items-center justify-center">
+                  Create Account
+                </a>
+              </div>
             </div>
           </div>
-        </Container>
+        </div>
       </section>
     </div>
   );

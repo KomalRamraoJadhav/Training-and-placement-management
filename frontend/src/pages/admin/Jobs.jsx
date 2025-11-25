@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 const AdminJobs = () => {
-  const [jobs] = useState([
+  const [jobs, setJobs] = useState([
     { id: 1, title: 'Software Engineer', company: 'Tech Solutions', salary: '₹8-12 LPA', applications: 23, status: 'ACTIVE' },
     { id: 2, title: 'Product Manager', company: 'Innovation Corp', salary: '₹12-18 LPA', applications: 15, status: 'ACTIVE' },
     { id: 3, title: 'Data Analyst', company: 'DataTech Systems', salary: '₹6-10 LPA', applications: 8, status: 'CLOSED' }
@@ -10,7 +10,7 @@ const AdminJobs = () => {
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-7xl mx-auto">
-        <div className="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-lg p-8 mb-8 text-white">
+        <div className="bg-gradient-to-r from-purple-600 to-purple-800 rounded-lg p-8 mb-8 text-white">
           <h1 className="text-4xl font-bold mb-4">Job Management</h1>
           <p className="text-xl">Monitor and manage all job postings across the platform</p>
         </div>
@@ -58,32 +58,54 @@ const AdminJobs = () => {
               </div>
               <div className="mt-4 flex gap-2">
                 <button 
-                  onClick={() => alert(`Viewing details for ${job.title}`)}
+                  onClick={() => alert(`Job Details:\n\nTitle: ${job.title}\nCompany: ${job.company}\nSalary: ${job.salary}\nApplications: ${job.applications}\nStatus: ${job.status}`)}
                   className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
                 >
                   View Details
                 </button>
                 <button 
-                  onClick={() => alert(`Editing ${job.title}`)}
+                  onClick={() => {
+                    const newTitle = prompt('Edit job title:', job.title);
+                    if(newTitle && newTitle !== job.title) {
+                      setJobs(jobs.map(j => j.id === job.id ? {...j, title: newTitle} : j));
+                      alert('Job updated successfully!');
+                    }
+                  }}
                   className="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700"
                 >
                   Edit
                 </button>
-                <button 
-                  onClick={() => alert(`${job.title} approved successfully`)}
-                  className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
-                >
-                  Approve
-                </button>
+                {job.status === 'CLOSED' ? (
+                  <button 
+                    onClick={() => {
+                      setJobs(jobs.map(j => j.id === job.id ? {...j, status: 'ACTIVE'} : j));
+                      alert(`${job.title} reopened successfully!`);
+                    }}
+                    className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+                  >
+                    Reopen
+                  </button>
+                ) : (
+                  <button 
+                    onClick={() => {
+                      setJobs(jobs.map(j => j.id === job.id ? {...j, status: 'CLOSED'} : j));
+                      alert(`${job.title} closed successfully!`);
+                    }}
+                    className="bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-700"
+                  >
+                    Close Job
+                  </button>
+                )}
                 <button 
                   onClick={() => {
-                    if(window.confirm(`Close ${job.title}?`)) {
-                      alert(`${job.title} closed successfully`);
+                    if(window.confirm(`Delete ${job.title}?`)) {
+                      setJobs(jobs.filter(j => j.id !== job.id));
+                      alert(`${job.title} deleted successfully!`);
                     }
                   }}
                   className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
                 >
-                  Close
+                  Delete
                 </button>
               </div>
             </div>

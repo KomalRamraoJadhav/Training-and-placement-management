@@ -1,165 +1,154 @@
 import React, { useState } from 'react';
-import { FiUsers, FiCheckCircle, FiX, FiCalendar, FiMail, FiPhone, FiEye } from 'react-icons/fi';
 
 const RecruiterApplications = () => {
   const [applications, setApplications] = useState([
-    {
-      id: 1,
-      student: { name: 'John Doe', email: 'john@example.com', phone: '+91 9876543210' },
-      job: { title: 'Software Engineer', location: 'Mumbai' },
-      status: 'REGISTERED',
-      applied_at: '2024-01-15'
-    },
-    {
-      id: 2,
-      student: { name: 'Jane Smith', email: 'jane@example.com', phone: '+91 9876543211' },
-      job: { title: 'Product Manager', location: 'Pune' },
-      status: 'SHORTLISTED',
-      applied_at: '2024-01-14'
-    }
+    {id: 1, name: 'John Doe', job: 'Software Engineer', status: 'PENDING', email: 'john@example.com', phone: '+91 9876543210'},
+    {id: 2, name: 'Jane Smith', job: 'Product Manager', status: 'SHORTLISTED', email: 'jane@example.com', phone: '+91 9876543211'},
+    {id: 3, name: 'Mike Johnson', job: 'Data Analyst', status: 'PENDING', email: 'mike@example.com', phone: '+91 9876543212'}
   ]);
 
-  const handleStatusUpdate = (applicationId, newStatus) => {
+  const handleStatusChange = (id, newStatus) => {
     setApplications(applications.map(app => 
-      app.id === applicationId ? { ...app, status: newStatus } : app
+      app.id === id ? {...app, status: newStatus} : app
     ));
     
-    // Store in localStorage to simulate real-time updates
-    const updatedApps = applications.map(app => 
-      app.id === applicationId ? { ...app, status: newStatus } : app
+    const app = applications.find(a => a.id === id);
+    alert(`${app.name} has been ${newStatus.toLowerCase()} for ${app.job}`);
+    
+    // Update localStorage for student dashboard
+    const storedApps = JSON.parse(localStorage.getItem('applications') || '[]');
+    const updatedApps = storedApps.map(app => 
+      app.id === id ? {...app, status: newStatus} : app
     );
     localStorage.setItem('applications', JSON.stringify(updatedApps));
-    
-    alert(`Application ${newStatus.toLowerCase()} successfully!`);
   };
 
-  const handleViewResume = (studentName) => {
-    alert(`Opening resume for ${studentName}`);
-    // In real app, this would open resume in new tab
+  const handleViewResume = (candidate) => {
+    const resumeContent = `
+      <html>
+        <head><title>Resume - ${candidate.name}</title></head>
+        <body style="font-family: Arial, sans-serif; padding: 20px;">
+          <h1>${candidate.name}</h1>
+          <p><strong>Email:</strong> ${candidate.email}</p>
+          <p><strong>Phone:</strong> ${candidate.phone}</p>
+          <p><strong>Applied for:</strong> ${candidate.job}</p>
+          <hr>
+          <h2>Experience</h2>
+          <p>• 2+ years in software development</p>
+          <p>• Worked on React, Node.js projects</p>
+          <h2>Skills</h2>
+          <p>React, JavaScript, Python, SQL, Git</p>
+          <h2>Education</h2>
+          <p>B.Tech Computer Science Engineering</p>
+          <p>CGPA: 8.5/10</p>
+        </body>
+      </html>
+    `;
+    
+    const newWindow = window.open('', '_blank');
+    newWindow.document.write(resumeContent);
+    newWindow.document.close();
   };
 
   const getStatusColor = (status) => {
-    switch (status) {
-      case 'SELECTED': return 'bg-green-100 text-green-800 border-green-200';
-      case 'SHORTLISTED': return 'bg-blue-100 text-blue-800 border-blue-200';
-      case 'REJECTED': return 'bg-red-100 text-red-800 border-red-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+    switch(status) {
+      case 'SHORTLISTED': return 'bg-blue-100 text-blue-800';
+      case 'REJECTED': return 'bg-red-100 text-red-800';
+      case 'SELECTED': return 'bg-green-100 text-green-800';
+      default: return 'bg-gray-100 text-gray-800';
     }
   };
 
+  const stats = {
+    total: applications.length,
+    shortlisted: applications.filter(a => a.status === 'SHORTLISTED').length,
+    rejected: applications.filter(a => a.status === 'REJECTED').length,
+    selected: applications.filter(a => a.status === 'SELECTED').length
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Hero Section */}
-        <div className="relative bg-gradient-to-r from-emerald-600 to-teal-600 rounded-3xl p-8 mb-8 text-white overflow-hidden">
-          <div className="absolute inset-0 bg-black opacity-10"></div>
-          <div className="relative">
-            <h1 className="text-4xl font-bold mb-4">Job <span className="text-yellow-300">Applications</span></h1>
-            <p className="text-xl text-emerald-100">Review and manage candidate applications</p>
-          </div>
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="bg-purple-600 rounded-3xl p-8 mb-8 text-white">
+          <h1 className="text-4xl font-bold mb-4">Job Applications</h1>
+          <p className="text-xl">Review and manage candidate applications</p>
         </div>
 
-        {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
-            <div className="text-3xl font-bold text-emerald-600 mb-2">{applications.length}</div>
+          <div className="bg-white rounded-2xl p-6 shadow-lg">
+            <div className="text-3xl font-bold text-purple-600 mb-2">{stats.total}</div>
             <div className="text-gray-600 font-medium">Total Applications</div>
           </div>
-          <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
-            <div className="text-3xl font-bold text-blue-600 mb-2">
-              {applications.filter(a => a.status === 'SHORTLISTED').length}
-            </div>
+          <div className="bg-white rounded-2xl p-6 shadow-lg">
+            <div className="text-3xl font-bold text-blue-600 mb-2">{stats.shortlisted}</div>
             <div className="text-gray-600 font-medium">Shortlisted</div>
           </div>
-          <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
-            <div className="text-3xl font-bold text-yellow-600 mb-2">0</div>
-            <div className="text-gray-600 font-medium">Interviewing</div>
+          <div className="bg-white rounded-2xl p-6 shadow-lg">
+            <div className="text-3xl font-bold text-red-600 mb-2">{stats.rejected}</div>
+            <div className="text-gray-600 font-medium">Rejected</div>
           </div>
-          <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
-            <div className="text-3xl font-bold text-green-600 mb-2">0</div>
+          <div className="bg-white rounded-2xl p-6 shadow-lg">
+            <div className="text-3xl font-bold text-green-600 mb-2">{stats.selected}</div>
             <div className="text-gray-600 font-medium">Selected</div>
           </div>
         </div>
 
-        {/* Applications List */}
-        <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
-          <div className="divide-y divide-gray-200">
-            {applications.map((application) => (
-              <div key={application.id} className="p-6 hover:bg-gradient-to-r hover:from-emerald-50 hover:to-teal-50 transition-all duration-300">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between mb-4">
-                      <div>
-                        <h3 className="text-xl font-bold text-gray-900 mb-1">
-                          {application.student.name}
-                        </h3>
-                        <p className="text-emerald-600 font-medium">
-                          Applied for: {application.job.title}
-                        </p>
-                      </div>
-                      <span className={`px-4 py-2 rounded-full text-sm font-semibold border ${getStatusColor(application.status)}`}>
-                        {application.status}
-                      </span>
-                    </div>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                      <div className="flex items-center text-gray-600">
-                        <FiMail className="mr-2 text-blue-500" />
-                        <span className="font-medium">{application.student.email}</span>
-                      </div>
-                      <div className="flex items-center text-gray-600">
-                        <FiPhone className="mr-2 text-green-500" />
-                        <span className="font-medium">{application.student.phone}</span>
-                      </div>
-                      <div className="flex items-center text-gray-600">
-                        <FiCalendar className="mr-2 text-purple-500" />
-                        <span className="font-medium">Applied: {new Date(application.applied_at).toLocaleDateString()}</span>
-                      </div>
-                    </div>
-                    
-                    <div className="flex flex-wrap gap-3">
-                      <button 
-                        onClick={() => handleViewResume(application.student.name)}
-                        className="flex items-center space-x-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white px-4 py-2 rounded-xl font-medium hover:from-blue-700 hover:to-blue-800 transition-all"
-                      >
-                        <FiEye />
-                        <span>View Resume</span>
-                      </button>
-                      
-                      {application.status === 'REGISTERED' && (
-                        <>
-                          <button 
-                            onClick={() => handleStatusUpdate(application.id, 'SHORTLISTED')}
-                            className="flex items-center space-x-2 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white px-4 py-2 rounded-xl font-medium hover:from-emerald-700 hover:to-emerald-800 transition-all"
-                          >
-                            <FiCheckCircle />
-                            <span>Shortlist</span>
-                          </button>
-                          <button 
-                            onClick={() => handleStatusUpdate(application.id, 'REJECTED')}
-                            className="flex items-center space-x-2 bg-gradient-to-r from-red-600 to-red-700 text-white px-4 py-2 rounded-xl font-medium hover:from-red-700 hover:to-red-800 transition-all"
-                          >
-                            <FiX />
-                            <span>Reject</span>
-                          </button>
-                        </>
-                      )}
-                      
-                      {application.status === 'SHORTLISTED' && (
-                        <button 
-                          onClick={() => handleStatusUpdate(application.id, 'SELECTED')}
-                          className="flex items-center space-x-2 bg-gradient-to-r from-green-600 to-green-700 text-white px-4 py-2 rounded-xl font-medium hover:from-green-700 hover:to-green-800 transition-all"
-                        >
-                          <FiCheckCircle />
-                          <span>Select</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+        <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <div className="p-6 border-b">
+            <h2 className="text-2xl font-bold">Applications List</h2>
           </div>
+          
+          {applications.map((app) => (
+            <div key={app.id} className="p-6 border-b hover:bg-gray-50">
+              <div className="flex justify-between items-start mb-4">
+                <div>
+                  <h3 className="text-xl font-bold">{app.name}</h3>
+                  <p className="text-purple-600 font-medium">Applied for: {app.job}</p>
+                  <p className="text-gray-600">{app.email}</p>
+                  <p className="text-gray-600">{app.phone}</p>
+                </div>
+                <span className={`px-3 py-1 rounded-full text-sm font-semibold ${getStatusColor(app.status)}`}>
+                  {app.status}
+                </span>
+              </div>
+              
+              <div className="flex gap-2 flex-wrap">
+                <button 
+                  onClick={() => handleViewResume(app)}
+                  className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+                >
+                  View Resume
+                </button>
+                
+                {app.status !== 'SHORTLISTED' && (
+                  <button 
+                    onClick={() => handleStatusChange(app.id, 'SHORTLISTED')}
+                    className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+                  >
+                    Shortlist
+                  </button>
+                )}
+                
+                {app.status !== 'REJECTED' && (
+                  <button 
+                    onClick={() => handleStatusChange(app.id, 'REJECTED')}
+                    className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
+                  >
+                    Reject
+                  </button>
+                )}
+                
+                {app.status === 'SHORTLISTED' && (
+                  <button 
+                    onClick={() => handleStatusChange(app.id, 'SELECTED')}
+                    className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700"
+                  >
+                    Select for Final Round
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

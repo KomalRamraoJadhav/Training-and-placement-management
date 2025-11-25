@@ -46,9 +46,9 @@ const Contact = () => {
             <Typography variant="h2" component="h1" className="font-bold mb-6 text-5xl">
               Get In <span className="text-yellow-300">Touch</span>
             </Typography>
-            <Typography variant="h5" className="text-purple-100 max-w-2xl mx-auto">
+            <div className="text-xl text-purple-100 max-w-2xl mx-auto text-center">
               Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
-            </Typography>
+            </div>
           </div>
         </div>
       </section>
@@ -59,7 +59,7 @@ const Contact = () => {
           <Grid container spacing={6}>
             {/* Contact Form */}
             <Grid item xs={12} lg={8}>
-              <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+              <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 h-full">
                 <div className="flex items-center space-x-3 mb-6">
                   <div className="bg-gradient-to-br from-purple-500 to-purple-600 w-12 h-12 rounded-xl flex items-center justify-center">
                     <FiSend className="text-white text-xl" />
@@ -141,10 +141,15 @@ const Contact = () => {
             {/* Contact Information */}
             <Grid item xs={12} lg={4}>
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 h-full">
                   <Typography variant="h5" component="h3" className="font-bold text-gray-900 mb-6">
                     Get in Touch
                   </Typography>
+                  <div className="mb-6">
+                    <Typography variant="body1" className="text-gray-600 leading-relaxed">
+                      We're here to help and answer any question you might have. We look forward to hearing from you! Reach out to us through any of the following channels.
+                    </Typography>
+                  </div>
                     <div className="space-y-4">
                       <div className="flex items-start">
                         <div className="bg-gradient-to-br from-purple-500 to-purple-600 p-3 rounded-xl mr-4">

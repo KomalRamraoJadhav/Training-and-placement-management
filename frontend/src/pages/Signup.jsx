@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TextField, Button, MenuItem, Typography, Box, Alert } from '@mui/material';
+import { FiUserPlus } from 'react-icons/fi';
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -161,9 +162,7 @@ const Signup = () => {
         <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
           <div className="text-center mb-8">
             <div className="bg-gradient-to-r from-emerald-400 to-teal-500 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Typography variant="h4" className="text-white font-bold">
-                P
-              </Typography>
+              <FiUserPlus className="text-white text-3xl" />
             </div>
             <Typography variant="h4" component="h2" className="font-bold text-gray-900 mb-2">
               Join PlacementHub
@@ -186,14 +185,18 @@ const Signup = () => {
         >
           <MenuItem value="student">Student</MenuItem>
           <MenuItem value="recruiter">Recruiter</MenuItem>
-          <MenuItem value="admin">Admin</MenuItem>
         </TextField>
 
         <form onSubmit={handleSubmit}>
-          {role === 'student' && renderStudentFields()}
-          {role === 'recruiter' && renderRecruiterFields()}
-          {role === 'admin' && renderAdminFields()}
-
+          <TextField
+            name="full_name"
+            label="Full Name"
+            value={formData.full_name}
+            onChange={handleChange}
+            required
+            fullWidth
+            margin="normal"
+          />
           <TextField
             name="email"
             label="Email"

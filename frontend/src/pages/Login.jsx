@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { authAPI } from '../services/api';
 import { TextField, Button, FormControl, FormLabel, RadioGroup, FormControlLabel, Radio, Paper, Typography, Alert } from '@mui/material';
+import { FiUser } from 'react-icons/fi';
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -30,7 +31,8 @@ const Login = () => {
 
     try {
       const response = await authAPI.login(formData.email, formData.password, formData.role);
-      login(response.user);
+      const userData = { ...response.user, role: formData.role };
+      login(userData);
 
       switch (formData.role) {
         case 'student':
@@ -57,14 +59,14 @@ const Login = () => {
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
           <div className="text-center mb-8">
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Typography variant="h4" className="text-white font-bold">
-                P
+            <div className="flex items-center justify-center mb-4">
+              <div className="bg-gradient-to-r from-blue-600 to-indigo-600 w-16 h-16 rounded-2xl flex items-center justify-center mr-4">
+                <FiUser className="text-white text-3xl" />
+              </div>
+              <Typography variant="h4" component="h2" className="font-bold text-gray-900">
+                Welcome Back
               </Typography>
             </div>
-            <Typography variant="h4" component="h2" className="font-bold text-gray-900 mb-2">
-              Welcome Back
-            </Typography>
             <Typography variant="body1" className="text-gray-600">
               Sign in to your account or{' '}
               <Link to="/signup" className="font-medium text-blue-600 hover:text-blue-800 underline">
@@ -80,7 +82,7 @@ const Login = () => {
             )}
 
             <FormControl component="fieldset" className="w-full">
-              <FormLabel component="legend" className="text-gray-700 font-medium mb-3">Login as</FormLabel>
+              <FormLabel component="legend" className="text-gray-700 font-medium mb-3 text-center block">Login as</FormLabel>
               <RadioGroup
                 row
                 name="role"
@@ -128,16 +130,7 @@ const Login = () => {
             </Button>
           </form>
 
-          <div className="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
-            <Typography variant="subtitle2" className="font-medium text-gray-900 mb-2">
-              Demo Credentials:
-            </Typography>
-            <div className="text-xs text-gray-600 space-y-1">
-              <p><strong>Student:</strong> student@demo.com / password</p>
-              <p><strong>Recruiter:</strong> recruiter@demo.com / password</p>
-              <p><strong>Admin:</strong> admin@demo.com / password</p>
-            </div>
-          </div>
+
         </div>
       </div>
     </div>

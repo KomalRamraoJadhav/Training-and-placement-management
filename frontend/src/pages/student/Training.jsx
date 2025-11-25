@@ -53,12 +53,12 @@ const StudentTraining = () => {
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Section */}
-        <div className="relative bg-gradient-to-r from-emerald-600 to-teal-600 rounded-3xl p-8 mb-8 text-white overflow-hidden">
+        <div className="relative bg-gradient-to-r from-purple-600 to-purple-800 rounded-3xl p-8 mb-8 text-white overflow-hidden">
           <div className="absolute inset-0 bg-black opacity-10"></div>
           <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full opacity-20 transform translate-x-32 -translate-y-32"></div>
           <div className="relative">
             <h1 className="text-4xl font-bold mb-4">Training <span className="text-yellow-300">Programs</span></h1>
-            <p className="text-xl text-emerald-100">Enhance your skills with industry-relevant training programs</p>
+            <p className="text-xl text-purple-100">Enhance your skills with industry-relevant training programs</p>
           </div>
         </div>
 
@@ -78,7 +78,7 @@ const StudentTraining = () => {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {trainings.map((training) => (
             <div key={training.id} className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 overflow-hidden">
-              <div className="bg-gradient-to-r from-emerald-500 to-teal-600 p-6 text-white">
+              <div className="bg-gradient-to-r from-purple-500 to-purple-600 p-6 text-white">
                 <div className="flex items-center justify-between mb-4">
                   <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-3">
                     <span className="text-2xl">🎓</span>
@@ -88,7 +88,7 @@ const StudentTraining = () => {
                   </span>
                 </div>
                 <h3 className="text-xl font-bold mb-2">{training.title}</h3>
-                <p className="text-emerald-100 text-sm">{training.description}</p>
+                <p className="text-purple-100 text-sm">{training.description}</p>
               </div>
               
               <div className="p-6">
@@ -115,7 +115,7 @@ const StudentTraining = () => {
                   </span>
                 </div>
                 <div className="flex items-center text-gray-600">
-                  <div className="bg-gradient-to-br from-emerald-500 to-emerald-600 w-8 h-8 rounded-lg flex items-center justify-center mr-3">
+                  <div className="bg-gradient-to-br from-purple-500 to-purple-600 w-8 h-8 rounded-lg flex items-center justify-center mr-3">
                     <FiUsers className="text-white text-sm" />
                   </div>
                   <span className="font-medium">
@@ -156,7 +156,7 @@ const StudentTraining = () => {
               ) : training.status === 'UPCOMING' || training.status === 'ACTIVE' ? (
                 <button
                   onClick={() => handleEnroll(training.id)}
-                  className="w-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white py-3 px-6 rounded-xl font-medium hover:from-emerald-700 hover:to-teal-700 transition-all transform hover:scale-105 shadow-lg"
+                  className="w-full bg-gradient-to-r from-purple-600 to-purple-700 text-white py-3 px-6 rounded-xl font-medium hover:from-purple-700 hover:to-purple-800 transition-all transform hover:scale-105 shadow-lg"
                 >
                   Enroll Now
                 </button>
