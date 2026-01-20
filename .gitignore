@@ -1,0 +1,29 @@
+# React / Node
+node_modules/
+build/
+dist/
+
+# Spring Boot / Java
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Env / config (important)
+.env
+application.properties
+application.yml
+
+# Runtime folders
+uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
